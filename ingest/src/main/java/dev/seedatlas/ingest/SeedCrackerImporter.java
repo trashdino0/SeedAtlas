@@ -13,7 +13,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Imports {@code SeedCrackerX saved structures} files.
@@ -34,7 +33,6 @@ public final class SeedCrackerImporter {
         List<Evidence> evidence = new ArrayList<>();
         List<String> unknown = new ArrayList<>();
         int imported = 0;
-        int unknownLine = 0;
 
         for (String raw : lines) {
             String line = raw.trim();
@@ -49,8 +47,8 @@ public final class SeedCrackerImporter {
             }
 
             String name = parts[0].trim();
-            Optional<StructureType> type = StructureType.fromName(name);
-            if (type.isEmpty()) {
+            StructureType type = StructureType.fromName(name).orElse(null);
+            if (type == null) {
                 unknown.add(name);
                 continue;
             }
@@ -68,7 +66,7 @@ public final class SeedCrackerImporter {
             evidence.add(new StructureEvidence(
                     "sc-" + (++imported),
                     "world",
-                    type.get().canonicalName(),
+                    type.canonicalName(),
                     chunkX * CHUNK_SIZE,
                     chunkZ * CHUNK_SIZE,
                     TOLERANCE_BLOCKS,

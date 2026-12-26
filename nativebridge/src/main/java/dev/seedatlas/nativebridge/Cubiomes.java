@@ -1,6 +1,7 @@
 package dev.seedatlas.nativebridge;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 
@@ -82,11 +83,7 @@ public final class Cubiomes {
         }
         int[] out = new int[count * 2];
         int found = CubiomesNative.strongholds(version.nativeId(), seed, count, out);
-        List<StructurePos> result = new ArrayList<>(found);
-        for (int i = 0; i < found; i++) {
-            result.add(new StructurePos(out[i * 2], out[i * 2 + 1]));
-        }
-        return List.copyOf(result);
+        return toPositions(out, found);
     }
 
     /**
@@ -116,7 +113,10 @@ public final class Cubiomes {
                 type.nativeId(), version.nativeId(), seed,
                 regMinX, regMinZ, regMaxX, regMaxZ, out
         );
+        return toPositions(out, found);
+    }
 
+    private static List<StructurePos> toPositions(int[] out, int found) {
         List<StructurePos> result = new ArrayList<>(found);
         for (int i = 0; i < found; i++) {
             result.add(new StructurePos(out[i * 2], out[i * 2 + 1]));
@@ -140,12 +140,7 @@ public final class Cubiomes {
         int count = points.length / 3;
         int[] out = new int[count];
         int written = CubiomesNative.biomesAt(seed, version.nativeId(), scale, points, out);
-        if (written == count) {
-            return out;
-        }
-        int[] trimmed = new int[written];
-        System.arraycopy(out, 0, trimmed, 0, written);
-        return trimmed;
+        return written == count ? out : Arrays.copyOf(out, written);
     }
 
     public static Optional<StructurePos> spawn(

@@ -153,11 +153,10 @@ public final class SeedEvidenceGenerator {
     }
 
     private static List<StrongholdEvidence> strongholds(long seed, CubiomesVersion version) {
-        List<dev.seedatlas.nativebridge.StructurePos> positions =
-                Cubiomes.strongholds(version, seed, STRONGHOLD_COUNT);
+        List<StructurePos> positions = Cubiomes.strongholds(version, seed, STRONGHOLD_COUNT);
         List<StrongholdEvidence> evidence = new ArrayList<>(positions.size());
         for (int i = 0; i < positions.size(); i++) {
-            var pos = positions.get(i);
+            StructurePos pos = positions.get(i);
             evidence.add(new StrongholdEvidence(
                     "sh-" + (i + 1),
                     i + 1,

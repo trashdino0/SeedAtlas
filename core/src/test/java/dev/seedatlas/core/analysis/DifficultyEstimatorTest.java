@@ -10,6 +10,7 @@ import dev.seedatlas.core.model.TextureRotationEvidence;
 import dev.seedatlas.core.model.WorldDescriptor;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -46,7 +47,7 @@ class DifficultyEstimatorTest {
 
     @Test
     void evidenceCannotExceedFullSeed() {
-        List<Evidence> evidence = new java.util.ArrayList<>();
+        List<Evidence> evidence = new ArrayList<>();
         for (int i = 0; i < 20; i++) {
             evidence.add(structure("s" + i, "village_plains", i * 1000, 0));
         }
